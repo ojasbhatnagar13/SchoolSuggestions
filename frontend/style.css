@@ -3021,3 +3021,25 @@ button.vote.unpop { animation: vote-unpop 300ms ease-out; }
 #report { min-height: 124px; }
 .home-first #suggestion { min-height: 96px; }
 .home-first #benefit { min-height: 66px; }
+
+/* Staff notes on reports: the history, and the note box. */
+.report-history { padding: 12px 14px; background: var(--cream); border: 1px solid var(--line-l); }
+.report-history-title { margin: 0 0 6px; font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-l); }
+.report-log { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.report-log li { display: grid; gap: 2px; }
+.report-log-head { font-size: 13px; color: var(--muted-l); }
+.report-log-note { font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.report-note-form { display: grid; gap: 10px; }
+.report-note-label { display: grid; gap: 6px; font-size: 14px; font-weight: 700; }
+.report-note {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text-l);
+  background: #fff;
+  border: 1px solid var(--line-l2);
+  resize: vertical;
+}
+.report-add-note { margin-left: auto; }
