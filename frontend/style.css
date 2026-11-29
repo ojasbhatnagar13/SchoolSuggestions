@@ -1203,7 +1203,7 @@ button.vote.voted:focus-visible::after {
 
 /* Below this the tabs drop to their own full-width row, so the three pages
    stay one tap away on a phone instead of hiding behind a menu. */
-@media (max-width: 1020px) {
+@media (max-width: 1280px) {
   html { scroll-padding-top: 140px; }
   .nav-inner { flex-wrap: wrap; height: auto; column-gap: 16px; row-gap: 0; }
   .brand { height: 64px; }
@@ -2838,8 +2838,6 @@ button.vote.unpop { animation: vote-unpop 300ms ease-out; }
 /* Home's first screen holds the whole form on a laptop: a tighter version. */
 .home-first { padding: 24px 0 28px; }
 .home-first .compose { padding-top: 22px; padding-bottom: 20px; }
-.home-first #suggestion { min-height: 0; height: 96px; }
-.home-first #benefit { min-height: 0; height: 58px; }
 .home-first .tips { margin-top: 8px; }
 .home-first .anon-always { margin-top: 10px; padding: 10px 14px; }
 .home-first .anon-always-main { font-size: 15px; }
@@ -2993,8 +2991,6 @@ button.vote.unpop { animation: vote-unpop 300ms ease-out; }
 .report-from.is-named { color: var(--text-l); font-weight: 700; }
 .report-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .report-actions .qbtn.is-on { opacity: 1; background: var(--text-l); color: var(--paper); border-color: var(--text-l); }
-.home-first #suggestion { height: 80px; }
-.home-first #benefit { height: 50px; }
 .reports-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 14px; }
 .reports-bar .done-note { margin: 0; }
 
@@ -3012,3 +3008,16 @@ button.vote.unpop { animation: vote-unpop 300ms ease-out; }
   transition: background 150ms ease, color 150ms ease;
 }
 .staff-btn:hover { background: var(--accent); color: #fff; }
+
+/* Top bar: the account email lives in the Sign out button's tooltip, so
+   Sign in / Sign out always fit. */
+.nav-actions .who { display: none; }
+.nav-actions > *, .nav-links a { white-space: nowrap; }
+
+/* Text boxes grow as you type (common.js), so they never show a scroll bar. */
+.form textarea { overflow: hidden; resize: none; }
+#suggestion { min-height: 104px; }
+#benefit { min-height: 74px; }
+#report { min-height: 124px; }
+.home-first #suggestion { min-height: 96px; }
+.home-first #benefit { min-height: 66px; }

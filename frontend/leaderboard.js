@@ -1,8 +1,8 @@
 // The Leaderboard page: which grade and section has the most approved
 // suggestions. Staff never see the class on any suggestion; only these
 // totals exist outside the database.
-import { sb, el, signIn, watchSession } from "./common.js";
-import { showUpdates } from "./mine.js?v=4";
+import { sb, el, signIn, watchSession } from "./common.js?v=2";
+import { showUpdates } from "./mine.js?v=5";
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 

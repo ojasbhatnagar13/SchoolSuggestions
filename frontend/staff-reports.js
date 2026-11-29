@@ -1,7 +1,7 @@
 // The Speak Up reports page for staff: what students have told staff about
 // something wrong (docs/setup-speak-up.sql). Its own page, apart from the
 // suggestion review.
-import { sb, el, signIn, watchSession } from "./common.js";
+import { sb, el, signIn, watchSession } from "./common.js?v=2";
 
 const $ = (id) => document.getElementById(id);
 

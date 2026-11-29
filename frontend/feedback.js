@@ -1,6 +1,6 @@
 // Feedback about the site itself. Saved through send_feedback(); staff read
 // it on the staff page. The sender is never shown (docs/setup-feedback-mine.sql).
-import { sb, signIn, watchSession } from "./common.js";
+import { sb, signIn, watchSession } from "./common.js?v=2";
 
 const form = document.getElementById("feedback-form");
 const text = document.getElementById("feedback-text");

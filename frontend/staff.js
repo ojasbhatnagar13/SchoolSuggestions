@@ -1,4 +1,4 @@
-import { sb, el, signIn, watchSession } from "./common.js";
+import { sb, el, signIn, watchSession } from "./common.js?v=2";
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
 
 // Built here rather than added to config.js: browsers can hold an old cached

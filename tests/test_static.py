@@ -202,6 +202,21 @@ class TestConcernWords(unittest.TestCase):
                 self.assertFalse(self.pattern().search(text))
 
 
+class TestScriptsParse(unittest.TestCase):
+    """Every page script must at least parse. A syntax error in common.js
+    once took sign-in off every page (2026-11-29); nothing else caught it."""
+
+    def test_every_frontend_script_parses(self):
+        import shutil
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node not installed")
+        for path in sorted(FRONTEND.glob("*.js")):
+            out = subprocess.run([node, "--input-type=module", "--check"], input=path.read_text(encoding="utf-8"),
+                                 capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(out.returncode, 0, f"{path.name}: {out.stderr.strip()[:300]}")
+
+
 class TestPromptsInStep(unittest.TestCase):
     def test_edge_function_and_main_py_use_the_same_prompt(self):
         """The two copies of the moderator instructions must not drift."""

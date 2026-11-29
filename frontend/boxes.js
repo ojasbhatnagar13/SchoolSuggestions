@@ -2,7 +2,7 @@
 // "Speak Up" (speakup.js), shown one at a time under two tabs. Each box's
 // AI check can tell when something was sent to the wrong one, and offers to
 // move the student's text across.
-import { el } from "./common.js";
+import { el } from "./common.js?v=2";
 
 // Who students can contact for help. Also in the note under the heading in
 // index.html; tests/test_static.py checks the two match.

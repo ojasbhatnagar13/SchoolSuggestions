@@ -2,8 +2,8 @@
 // something wrong. Anonymous unless the student switches on "Include my
 // name" (see docs/setup-speak-up.sql for what is stored).
 import { SUPABASE_ANON_KEY, MODERATE_URL } from "./config.js";
-import { sb, el, signIn, watchSession } from "./common.js";
-import { HELP, showBox, offerMove } from "./boxes.js?v=2";
+import { sb, el, signIn, watchSession } from "./common.js?v=2";
+import { HELP, showBox, offerMove } from "./boxes.js?v=3";
 
 const MAX_LENGTH = 2000; // must match REPORT_MAX_LENGTH in the Edge Function
 
@@ -47,6 +47,7 @@ function showNamed() {
 }
 
 function clearForm() {
+  document.querySelectorAll("form textarea").forEach((t) => (t.style.height = ""));
   els.text.value = "";
   els.place.value = "";
   els.named.checked = false;

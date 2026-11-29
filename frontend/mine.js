@@ -5,7 +5,7 @@
 // device. Staff never see that link: the database only answers these
 // questions for the signed-in student's own suggestions
 // (docs/setup-my-suggestions.sql).
-import { sb, el } from "./common.js";
+import { sb, el } from "./common.js?v=2";
 
 // How each state is described to the student. "waiting" never triggers a
 // notice -- it is what they were told when they sent it.

@@ -1,8 +1,8 @@
 // The suggestion form, on the home page and the Suggest page.
 import { SUPABASE_ANON_KEY, MODERATE_URL } from "./config.js";
-import { sb, el, signIn, watchSession } from "./common.js";
-import { showUpdates } from "./mine.js?v=4";
-import { HELP, showBox, offerMove } from "./boxes.js?v=2";
+import { sb, el, signIn, watchSession } from "./common.js?v=2";
+import { showUpdates } from "./mine.js?v=5";
+import { HELP, showBox, offerMove } from "./boxes.js?v=3";
 
 
 // Must match maxlength in index.html and the limits in the Edge Function.
@@ -247,6 +247,7 @@ gradeBox.addEventListener("change", updateClassNote);
 sectionBox.addEventListener("change", updateClassNote);
 
 function clearForm() {
+  document.querySelectorAll("form textarea").forEach((t) => (t.style.height = ""));
   els.text.value = "";
   els.benefit.value = "";
   updateCounter();

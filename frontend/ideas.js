@@ -2,9 +2,9 @@
 //   vote.html  -- only the suggestions open for votes, nothing else
 //   index.html -- home: under the suggestion form (submit.js), a reel of
 //                 suggestions on the board, then what is going ahead and Done
-import { sb, el, signIn, watchSession } from "./common.js";
-import { showUpdates } from "./mine.js?v=4";
-import { searchTerms, fuzzyScore } from "./fuzzy.js?v=1";
+import { sb, el, signIn, watchSession } from "./common.js?v=2";
+import { showUpdates } from "./mine.js?v=5";
+import { searchTerms, fuzzyScore } from "./fuzzy.js?v=2";
 
 const list = document.getElementById("list"); // vote page only
 const reel = document.getElementById("reel"); // home page only

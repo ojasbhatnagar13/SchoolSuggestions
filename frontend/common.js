@@ -115,11 +115,26 @@ export function watchSession(onChange = () => {}, { askToSignIn: ask = false } =
         who.hidden = !email;
       }
       if (signin) signin.hidden = !!session;
-      if (signout) signout.hidden = !session;
+      if (signout) {
+        signout.hidden = !session;
+        signout.title = email ? `Signed in as ${email}` : "";
+      }
       if (session) document.querySelector(".signin-dialog")?.remove();
-      showStaffLink(session);
       else if (ask) askToSignIn();
+      showStaffLink(session);
       onChange(session);
     }, 0);
   });
 }
+
+// Text boxes grow with what is typed instead of scrolling inside themselves.
+function fitTextarea(box) {
+  box.style.height = "auto";
+  box.style.height = `${box.scrollHeight + 2}px`;
+}
+document.addEventListener("input", (e) => {
+  if (e.target instanceof HTMLTextAreaElement) fitTextarea(e.target);
+});
+// Text put in by a script (a restored draft, a move between boxes) fires an
+// input event too; this covers anything already there when the page opens.
+addEventListener("load", () => document.querySelectorAll("form textarea").forEach(fitTextarea));
